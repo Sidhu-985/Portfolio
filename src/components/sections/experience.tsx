@@ -1,6 +1,7 @@
 "use client";
 import { Timeline } from "@/components/ui/timeline";
 import { experience } from "@/data/portfolio";
+import { SectionHeading } from "./section-heading";
 
 export function Experience() {
   const data = experience.map((e) => ({
@@ -20,12 +21,16 @@ export function Experience() {
 
   return (
     <section id="experience" className="py-24">
-      <div className="mx-auto max-w-6xl [&>div]:px-0 md:[&>div]:px-0">
-        <Timeline
-          data={data}
+      <div className="mx-auto max-w-6xl px-5">
+        <SectionHeading
+          index="04"
+          eyebrow="Journey"
           title="Experience & education"
           description="Hackathons, projects that shipped, and where I study."
         />
+      </div>
+      <div className="mx-auto max-w-6xl [&>div]:px-0 md:[&>div]:px-0">
+        <Timeline data={data} />
       </div>
     </section>
   );

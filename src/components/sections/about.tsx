@@ -12,7 +12,7 @@ export function About() {
 
   return (
     <section id="about" className="mx-auto max-w-6xl px-5 py-24">
-      <SectionHeading eyebrow="About" title="A bit about me" />
+      <SectionHeading index="02" eyebrow="About" title="A bit about me" />
       <div className="grid gap-12 md:grid-cols-5">
         <div ref={ref} className="md:col-span-3">
           <div className="min-h-[7rem]">
@@ -30,11 +30,11 @@ export function About() {
         </div>
 
         <div className="md:col-span-2">
-          <h3 className="mb-4 text-lg font-semibold text-neutral-900 dark:text-white">Skills</h3>
+          <h3 className="mb-4 font-mono text-xs tracking-widest text-neutral-500 uppercase">Toolbox</h3>
           <div className="space-y-5">
             {skills.map((s) => (
               <div key={s.group}>
-                <p className="mb-2 text-xs font-medium tracking-wide text-neutral-500 uppercase">{s.group}</p>
+                <p className="mb-2 text-sm font-semibold text-neutral-900 dark:text-white">{s.group}</p>
                 <ul className="flex flex-wrap gap-2">
                   {s.items.map((item) => (
                     <li

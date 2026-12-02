@@ -48,6 +48,7 @@ export const Timeline = ({
       className="w-full font-sans md:px-10"
       ref={containerRef}
     >
+      {(title || description) && (
       <div className="max-w-7xl mx-auto pb-4 px-4 md:px-8 lg:px-10">
         <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-neutral-900 dark:text-white max-w-4xl">
           {title}
@@ -56,12 +57,13 @@ export const Timeline = ({
           {description}
         </p>
       </div>
+      )}
 
       <div ref={ref} className="relative max-w-7xl mx-auto pb-20">
         {data.map((item, index) => (
           <div
             key={index}
-            className="flex justify-start pt-10 md:pt-24 md:gap-10"
+            className="flex justify-start pt-10 md:pt-16 md:gap-10"
           >
             <div className="sticky flex flex-col md:flex-row z-40 items-center top-40 self-start max-w-xs lg:max-w-sm md:w-full">
               <div className="h-10 absolute left-3 md:left-3 w-10 rounded-full bg-background flex items-center justify-center">

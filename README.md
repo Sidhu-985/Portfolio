@@ -23,10 +23,11 @@ npm run build      # production build (also runs lint + type checks)
 
 | Section    | Component |
 |------------|-----------|
-| Navigation | Floating Navbar (stays visible at the top, hides while scrolling down, includes a light/dark toggle) |
-| Hero       | Spotlight (new), Flip Words, Hover Border Gradient |
+| Navigation | Floating Navbar (monogram, highlights the section on screen, light/dark toggle; hides while scrolling down) |
+| Hero       | Spotlight (new), Flip Words, Hover Border Gradient, with a photo card |
 | About      | Text Generate Effect (starts when scrolled into view) |
-| Projects   | Bento Grid |
+| Projects   | Glowing Effect on detailed project cards (category, year, role, stats) |
+| Highlights | Quote strip and "by the numbers" stat cards (custom) |
 | Experience | Timeline |
 | Contact    | Background Beams |
 

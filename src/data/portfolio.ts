@@ -11,11 +11,19 @@ export const profile = {
   initials: "SS", // shown in the avatar badge (or add public/me.jpg and set photo below)
   photo: "/me.jpg" as string | null, // set to null to show the initials badge instead
   role: "Full-stack developer", // TODO
-  // The hero cycles through these words: "I build ___"
+  // Small label above the headline
+  eyebrow: "Computer science · Full-stack · Applied AI",
+  // Big hero headline; the accent part is drawn in the green gradient
+  headlineLead: "I turn real-world problems into",
+  headlineAccent: "working software.",
+  // The hero cycles through these words: "Lately I've been building ___"
   flipWords: ["web apps", "AI tools", "mobile apps", "things people use"],
   tagline:
     "Computer science student who ships real products: from canteen ordering to voice-first farm bookings.", // TODO
   location: "Kerala, India", // TODO
+  college: "B.Tech CSE '27", // TODO: e.g. "XYZ College · CSE '27"
+  // Mono labels on the photo card
+  photoTags: ["Stack: Next.js / FastAPI", "Now: final-year B.Tech"], // TODO
   resumeUrl: "", // TODO: e.g. "/resume.pdf" (put the file in /public). Leave empty to hide the button.
 };
 
@@ -29,6 +37,20 @@ export const about = {
     "Outside coursework I enter hackathons, and I try to finish the projects afterwards instead of leaving them as demos.",
   ],
 };
+
+// Short statement shown in its own strip under the hero.
+export const quote = {
+  text: "I'd rather ship a small app people actually use than a big demo nobody opens twice.", // TODO: in your words
+  by: "Sidharth Sunil",
+};
+
+// Key numbers. Each one comes from a project README; keep them truthful.
+export const stats: { value: string; label: string; note: string }[] = [
+  { value: "5", label: "Projects built", note: "From hackathon prototypes to finished, deployed apps" },
+  { value: "2", label: "Live in production", note: "Coconut on Vercel, VayalLink on Google Cloud Run" },
+  { value: "85%", label: "Answer accuracy", note: "Local RAG on its labelled eval set, with Hit@3 = 1.00" },
+  { value: "0", label: "Double bookings", note: "VayalLink under 50 parallel booking requests" },
+];
 
 export const skills: { group: string; items: string[] }[] = [
   // TODO: adjust to your real stack
@@ -52,6 +74,10 @@ export const skills: { group: string; items: string[] }[] = [
 
 export type Project = {
   title: string;
+  category: string;
+  year: string;
+  role: string;
+  metrics: { value: string; label: string }[];
   emoji: string;
   description: string;
   tags: string[];
@@ -65,6 +91,14 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: "Coconut — Food4Code",
+    category: "Full-stack",
+    year: "2025 – 2026",
+    role: "Solo developer", // TODO: check
+    metrics: [
+      { value: "Live", label: "Realtime orders" },
+      { value: "2", label: "Payment modes" },
+      { value: "100%", label: "Tables with RLS" },
+    ],
     emoji: "🥥",
     description:
       "Campus canteen ordering app: live menus, bag & checkout, Razorpay or pay-at-counter, real-time order status, and a kitchen board for staff. Built for patchy connections.",
@@ -76,6 +110,13 @@ export const projects: Project[] = [
   },
   {
     title: "VayalLink",
+    category: "Mobile + AI",
+    year: "2026",
+    role: "Solo developer", // TODO: check
+    metrics: [
+      { value: "3", label: "Languages by voice" },
+      { value: "0", label: "Overbookings at 50 req" },
+    ],
     emoji: "🌾",
     description:
       "Book farm machinery by talking in Malayalam, Manglish or English. Finds owners who are actually free, quotes the price up front and warns about rain.",
@@ -86,6 +127,13 @@ export const projects: Project[] = [
   },
   {
     title: "Local RAG",
+    category: "AI / Backend",
+    year: "2026",
+    role: "Solo developer", // TODO: check
+    metrics: [
+      { value: "85%", label: "Answer accuracy" },
+      { value: "25", label: "Unit / API tests" },
+    ],
     emoji: "📚",
     description:
       "Ask questions about your own documents, fully offline. Answers cite the passages they came from; no API keys and no data leaves the machine.",
@@ -95,6 +143,13 @@ export const projects: Project[] = [
   },
   {
     title: "Rationale",
+    category: "AI agents",
+    year: "2026",
+    role: "Codegeist 2026 entry", // TODO: check
+    metrics: [
+      { value: "2", label: "Atlassian apps" },
+      { value: "Rovo", label: "Agent powered" },
+    ],
     emoji: "🧭",
     description:
       "Finds the reasoning behind Jira work: what was decided, what was rejected, what's still open, and when two decisions contradict each other.",
@@ -104,6 +159,10 @@ export const projects: Project[] = [
   },
   {
     title: "Dysgraphia Tutor",
+    category: "Research",
+    year: "2026",
+    role: "Final-year project", // TODO: check
+    metrics: [],
     emoji: "✍️",
     description:
       "Final-year project: an adaptive handwriting tutor for children with dysgraphia, using reinforcement learning to pick the next exercise.", // TODO: check this description

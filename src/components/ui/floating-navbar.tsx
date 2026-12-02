@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   motion,
   AnimatePresence,
@@ -12,6 +12,7 @@ export const FloatingNav = ({
   navItems,
   className,
   action,
+  brand,
 }: {
   navItems: {
     name: string;
@@ -21,10 +22,28 @@ export const FloatingNav = ({
   className?: string;
   /** Replaces the demo "Login" button (e.g. a theme toggle). */
   action?: React.ReactNode;
+  /** Portfolio tweak: small logo/monogram shown at the left on wider screens. */
+  brand?: React.ReactNode;
 }) => {
   const { scrollYProgress } = useScroll();
   // Portfolio tweak: visible at the top of the page, hides while scrolling down.
   const [visible, setVisible] = useState(true);
+  // Portfolio tweak: highlight the link of the section currently on screen.
+  const [active, setActive] = useState(navItems[0]?.link);
+
+  useEffect(() => {
+    const sections = navItems
+      .map((i) => document.querySelector<HTMLElement>(i.link))
+      .filter((el): el is HTMLElement => !!el);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(`#${e.target.id}`);
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    sections.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [navItems]);
 
   useMotionValueEvent(scrollYProgress, "change", (current) => {
     if (typeof current === "number") {
@@ -62,14 +81,24 @@ export const FloatingNav = ({
         )}
       >
         <div className="flex items-center justify-center gap-2 rounded-full border border-neutral-200 bg-white/80 px-2 py-1.5 shadow-lg shadow-black/10 backdrop-blur-md dark:border-white/10 dark:bg-black/50">
+          {brand && (
+            <>
+              <div className="hidden pl-1 md:block">{brand}</div>
+              <div className="hidden h-5 w-px bg-neutral-200 md:block dark:bg-white/10" />
+            </>
+          )}
           {/* Nav items container */}
           <div className="flex items-center gap-1">
             {navItems.map((navItem, idx: number) => (
               <a
                 key={`link-${idx}`}
                 href={navItem.link}
+                aria-label={navItem.name}
+                aria-current={active === navItem.link ? "location" : undefined}
                 className={cn(
-                  "relative flex items-center gap-1 rounded-full px-3 py-2 text-sm sm:px-4 font-medium text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-white/10 dark:hover:text-white"
+                  "relative flex items-center gap-1 rounded-full px-3 py-2 text-sm sm:px-4 font-medium text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-white/10 dark:hover:text-white",
+                  active === navItem.link &&
+                    "bg-emerald-500/10 text-emerald-800 hover:bg-emerald-500/15 dark:bg-emerald-400/10 dark:text-emerald-300"
                 )}
               >
                 <span className="block sm:hidden">{navItem.icon}</span>
