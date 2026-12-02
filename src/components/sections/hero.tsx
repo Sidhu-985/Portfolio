@@ -43,10 +43,10 @@ export function Hero() {
       </div>
 
       <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center text-center">
-        <div className="mb-6 grid size-20 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-emerald-400 to-cyan-600 p-[3px] shadow-lg shadow-emerald-500/20">
+        <div className="mb-6 grid size-28 place-items-center sm:size-32 overflow-hidden rounded-full bg-gradient-to-br from-emerald-400 to-cyan-600 p-[3px] shadow-lg shadow-emerald-500/20">
           <div className="grid size-full place-items-center overflow-hidden rounded-full bg-background text-2xl font-bold text-neutral-900 dark:text-white">
             {profile.photo ? (
-              <Image src={profile.photo} alt={profile.name} width={80} height={80} className="size-full object-cover" priority />
+              <Image src={profile.photo} alt={profile.name} width={256} height={256} sizes="128px" className="size-full object-cover object-[50%_35%]" priority />
             ) : (
               profile.initials
             )}

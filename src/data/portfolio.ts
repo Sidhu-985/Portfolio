@@ -9,7 +9,7 @@
 export const profile = {
   name: "Sidharth Sunil",
   initials: "SS", // shown in the avatar badge (or add public/me.jpg and set photo below)
-  photo: null as string | null, // e.g. "/me.jpg" once you add a photo to /public
+  photo: "/me.jpg" as string | null, // set to null to show the initials badge instead
   role: "Full-stack developer", // TODO
   // The hero cycles through these words: "I build ___"
   flipWords: ["web apps", "AI tools", "mobile apps", "things people use"],
