@@ -7,6 +7,7 @@ import {
   useMotionValueEvent,
 } from "motion/react";
 import { cn } from "@/lib/utils";
+import { LiquidGlass, glassShine } from "@/components/ui/liquid-glass";
 
 export const FloatingNav = ({
   navItems,
@@ -80,7 +81,15 @@ export const FloatingNav = ({
           className
         )}
       >
-        <div className="flex items-center justify-center gap-2 rounded-full border border-neutral-200 bg-white/80 px-2 py-1.5 shadow-lg shadow-black/10 backdrop-blur-md dark:border-white/10 dark:bg-black/50">
+        {/* Portfolio tweak: liquid glass menu (falls back to frosted glass) */}
+        <LiquidGlass
+          className={cn(
+            "flex items-center justify-center gap-2 rounded-full border border-white/60 px-2 py-1.5 dark:border-white/10",
+            "bg-white/80 backdrop-blur-md dark:bg-black/50",
+            "data-[liquid=on]:bg-white/25 data-[liquid=on]:backdrop-blur-none dark:data-[liquid=on]:bg-black/20",
+            glassShine
+          )}
+        >
           {brand && (
             <>
               <div className="hidden pl-1 md:block">{brand}</div>
@@ -111,7 +120,7 @@ export const FloatingNav = ({
           <div className="h-5 w-px bg-neutral-200 dark:bg-white/10" />
 
           {action}
-        </div>
+        </LiquidGlass>
       </motion.div>
     </AnimatePresence>
   );
