@@ -38,12 +38,19 @@ export const FloatingNav = ({
       .filter((el): el is HTMLElement => !!el);
     const observer = new IntersectionObserver(
       (entries) => {
+        // in book mode the book reports the page instead (see book-page.tsx)
+        if (document.documentElement.dataset.book) return;
         for (const e of entries) if (e.isIntersecting) setActive(`#${e.target.id}`);
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
     sections.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const onBookPage = (e: Event) => setActive((e as CustomEvent<string>).detail);
+    window.addEventListener("book:page", onBookPage);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("book:page", onBookPage);
+    };
   }, [navItems]);
 
   useMotionValueEvent(scrollYProgress, "change", (current) => {
